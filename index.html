@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f2e9" />
+    <meta
+      name="description"
+      content="Pull a strip of DNA evidence across two tumor cells. A three-cut game about genetic identity, played with your hand or a mouse."
+    />
+    <title>Double Take — A game of clonal identity</title>
+    <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="mast-inner">
+        <a href="./" class="imprint" aria-label="Double Take, home"
+          ><img src="./assets/mark.svg" width="37" height="37" alt="" /><span
+            >Lingxi Cai <b>/</b> <em>Playable biology</em></span
+          ></a
+        >
+        <nav aria-label="Tools">
+          <button id="notes-open" class="plain">Field notes</button>
+          <button id="camera-button" class="camera" aria-pressed="false">
+            <span class="camera-icon" aria-hidden="true"></span
+            ><span id="camera-label">Enable camera</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <p class="overline">
+            <span class="redline"></span>A game of clonal identity
+          </p>
+          <h1 id="title">
+            Double <i>Take<span>.</span></i>
+          </h1>
+        </div>
+        <p class="intro-copy">
+          Two tumor cells under the light.<br />
+          Do they belong to the same genetic clone?
+        </p>
+      </section>
+      <section id="workbench" class="bench" aria-label="Game table">
+        <div class="lightbox">
+          <div class="device-top">
+            <span class="overline"
+              ><span class="pilot"></span>Paired exposure</span
+            ><span class="cut-count">Cut <b id="cut-number">01</b> / 03</span>
+          </div>
+          <div id="film" class="film">
+            <div class="film-edge" aria-hidden="true"></div>
+            <div class="frames" id="frames"></div>
+            <div class="film-edge lower" aria-hidden="true"></div>
+          </div>
+          <div class="transport">
+            <div class="range-label">
+              <label for="exposure">Exposure control</label
+              ><output id="mix" for="exposure">RNA state</output>
+            </div>
+            <div class="ruler">
+              <input
+                type="range"
+                id="exposure"
+                aria-describedby="move-hint"
+                min="0"
+                max="100"
+                value="0"
+                step="1"
+              />
+            </div>
+            <div class="transport-ends" aria-hidden="true">
+              <span>RNA state</span><span>DNA markers</span>
+            </div>
+          </div>
+          <div class="device-foot">
+            <span id="move-hint"
+              >Drag the slider right to develop both DNA strips.</span
+            ><video
+              id="camera-preview"
+              hidden
+              autoplay
+              playsinline
+              muted
+              aria-label="Mirrored camera preview"
+            ></video
+            ><span id="camera-status" role="status"></span>
+          </div>
+        </div>
+        <aside class="slip">
+          <div class="slip-meta">
+            <span class="overline">Decision slip</span
+            ><span class="slip-id" id="slip-id">DT / 01</span>
+          </div>
+          <div class="slip-body" id="slip-body"></div>
+          <details class="key" id="key">
+            <summary>Clone reference key</summary>
+            <div id="catalog"></div>
+            <p>+ alternate · − reference · ? no read</p>
+          </details>
+        </aside>
+      </section>
+      <section
+        id="recap"
+        class="recap"
+        hidden
+        tabindex="-1"
+        aria-label="Contact sheet results"
+      ></section>
+      <footer>
+        <span
+          ><i class="footer-mark"></i>Simulated cells &amp; marker calls</span
+        ><a href="https://github.com/nxx07/double-take"
+          >Source on GitHub <span aria-hidden="true">↗</span></a
+        >
+      </footer>
+    </main>
+    <dialog id="notes" aria-labelledby="notes-title">
+      <div class="notes-head">
+        <span class="overline">Field notes</span
+        ><button id="notes-close" autofocus aria-label="Close field notes">
+          Close
+        </button>
+      </div>
+      <h2 id="notes-title">What counts as a clone?</h2>
+      <p>
+        Here, a clone is a group of tumor cells with a shared genetic lineage.
+        This fictional tumor has two known clones. Each has its own three-marker
+        pattern.
+      </p>
+      <h3>Reading the film</h3>
+      <p>
+        The portraits illustrate RNA programs. Gold shows a cycling state and
+        teal shows a resting state. The second exposure shows synthetic DNA
+        calls. A plus marks an alternate allele, a minus marks the reference
+        allele, and a question mark means the site was unread. Compare the
+        strips with the clone reference key.
+      </p>
+      <h3>At the controls</h3>
+      <p>
+        Drag the slider or focus it and use the arrow keys. For hands-free
+        exposure, enable the camera, raise one hand, then move it sideways.
+        Choose your verdict by click, tap or keyboard. Camera frames are
+        processed on this device.
+      </p>
+      <h3>Behind the cases</h3>
+      <p>
+        Neftel and colleagues studied how genetics and plasticity shape cell
+        states in glioblastoma. Petti and colleagues examined how missing
+        variant observations complicate genotyping from single-cell RNA. Both
+        ideas informed the game. The drawings and marker patterns were created
+        for these puzzles.
+      </p>
+      <p class="papers">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/31327527/"
+          >Neftel et al. · Cell, 2019 ↗</a
+        ><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6694122/"
+          >Petti et al. · Nat. Commun., 2019 ↗</a
+        >
+      </p>
+    </dialog>
+    <noscript>Please enable JavaScript to play Double Take.</noscript>
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>
